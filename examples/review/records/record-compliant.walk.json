@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "exhibitId": "tidal-pier",
+  "runId": "fixture-compliant",
+  "events": [
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "zh-CN",
+      "legId": "arrival",
+      "direction": 1,
+      "entryId": "front",
+      "kind": "start",
+      "runId": "fixture-compliant",
+      "number": 1
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "zh-CN",
+      "legId": "arrival",
+      "direction": 1,
+      "stopId": "waterline",
+      "title": "水位尺",
+      "trackLanguage": "zh-CN",
+      "at": {
+        "x": 28,
+        "y": 32
+      },
+      "kind": "cue",
+      "runId": "fixture-compliant",
+      "number": 2
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "zh-CN",
+      "legId": "arrival",
+      "direction": 1,
+      "placeId": "junction",
+      "source": "gps",
+      "kind": "branch",
+      "runId": "fixture-compliant",
+      "number": 3
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "zh-CN",
+      "legId": "reed",
+      "direction": 1,
+      "previousLeg": "arrival",
+      "junction": "junction",
+      "kind": "choice",
+      "runId": "fixture-compliant",
+      "number": 4
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "zh-CN",
+      "legId": "reed",
+      "direction": 1,
+      "stopId": "reed-rivet",
+      "title": "共享地标 · 铆钉",
+      "trackLanguage": "zh-CN",
+      "at": {
+        "x": 60,
+        "y": 34
+      },
+      "kind": "cue",
+      "runId": "fixture-compliant",
+      "number": 5
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "en",
+      "legId": "reed",
+      "direction": 1,
+      "trackLanguage": "en",
+      "kind": "language",
+      "runId": "fixture-compliant",
+      "number": 6
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "survey",
+      "language": "en",
+      "legId": "reed",
+      "direction": 1,
+      "kind": "map",
+      "runId": "fixture-compliant",
+      "number": 7
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "survey",
+      "language": "en",
+      "legId": "reed",
+      "direction": 1,
+      "placeId": "west",
+      "source": "gps",
+      "kind": "branch",
+      "runId": "fixture-compliant",
+      "number": 8
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "survey",
+      "language": "en",
+      "legId": "archive-walk",
+      "direction": 1,
+      "previousLeg": "reed",
+      "junction": "west",
+      "kind": "choice",
+      "runId": "fixture-compliant",
+      "number": 9
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "survey",
+      "language": "en",
+      "legId": "archive-walk",
+      "direction": 1,
+      "stopId": "specimen",
+      "title": "潮泥样本",
+      "trackLanguage": "zh-CN",
+      "at": {
+        "x": 73,
+        "y": 48
+      },
+      "kind": "cue",
+      "runId": "fixture-compliant",
+      "number": 10
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "survey",
+      "language": "zh-CN",
+      "legId": "archive-walk",
+      "direction": 1,
+      "trackLanguage": "zh-CN",
+      "kind": "language",
+      "runId": "fixture-compliant",
+      "number": 11
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "survey",
+      "language": "zh-CN",
+      "legId": "archive-walk",
+      "direction": 1,
+      "placeId": "archive",
+      "source": "gps",
+      "kind": "finish",
+      "runId": "fixture-compliant",
+      "number": 12
+    }
+  ]
+}

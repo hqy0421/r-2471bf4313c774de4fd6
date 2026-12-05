@@ -29,6 +29,7 @@ let storageFailed = false;
 const workbench = mountWorkbench(byId("workbench-tools"), window.localStorage, () => ({
   session,
   editor,
+  packs,
   draftChanged(stopId, language) {
     if (byId("draft-stop").value === stopId && byId("draft-language").value === language) populateDraft();
   },

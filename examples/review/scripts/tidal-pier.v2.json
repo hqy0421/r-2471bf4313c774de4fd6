@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "id": "tidal-pier",
+  "title": "潮汐码头",
+  "revision": 2,
+  "primary": "zh-CN",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "bounds": {
+    "width": 100,
+    "height": 65
+  },
+  "layers": [
+    {
+      "id": "visitor",
+      "title": "访客地图",
+      "land": "#e6eee2",
+      "grid": "#cadacb",
+      "ink": "#376b59"
+    },
+    {
+      "id": "survey",
+      "title": "测绘底图",
+      "land": "#dae8ee",
+      "grid": "#b1ced9",
+      "ink": "#345f78"
+    }
+  ],
+  "places": [
+    {
+      "id": "gate",
+      "title": "潮门",
+      "x": 9,
+      "y": 32
+    },
+    {
+      "id": "junction",
+      "title": "分潮亭",
+      "x": 48,
+      "y": 32
+    },
+    {
+      "id": "east",
+      "title": "锚链台",
+      "x": 88,
+      "y": 23
+    },
+    {
+      "id": "west",
+      "title": "芦苇台",
+      "x": 88,
+      "y": 44
+    },
+    {
+      "id": "archive",
+      "title": "潮汐资料室",
+      "x": 59,
+      "y": 51
+    }
+  ],
+  "legs": [
+    {
+      "id": "arrival",
+      "title": "进场栈桥",
+      "from": "gate",
+      "to": "junction"
+    },
+    {
+      "id": "anchor",
+      "title": "锚链支线",
+      "from": "junction",
+      "to": "east"
+    },
+    {
+      "id": "reed",
+      "title": "芦苇支线",
+      "from": "junction",
+      "to": "west"
+    },
+    {
+      "id": "archive-walk",
+      "title": "资料室连廊",
+      "from": "west",
+      "to": "archive"
+    }
+  ],
+  "entries": [
+    {
+      "id": "front",
+      "title": "潮门 · 正向",
+      "legId": "arrival",
+      "direction": 1
+    },
+    {
+      "id": "reverse",
+      "title": "锚链台 · 反向",
+      "legId": "anchor",
+      "direction": -1
+    }
+  ],
+  "branches": [
+    {
+      "legId": "arrival",
+      "direction": 1,
+      "options": [
+        "anchor",
+        "reed"
+      ]
+    },
+    {
+      "legId": "anchor",
+      "direction": -1,
+      "options": [
+        "arrival",
+        "reed"
+      ]
+    },
+    {
+      "legId": "reed",
+      "direction": 1,
+      "options": [
+        "archive-walk"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "waterline",
+      "legId": "arrival",
+      "title": "水位尺",
+      "center": {
+        "x": 30,
+        "y": 32
+      },
+      "radius": 5,
+      "tracks": {
+        "zh-CN": {
+          "caption": "靠近水位尺，观察不同潮位留下的颜色（修订稿）。",
+          "duration": 18,
+          "tone": 370
+        },
+        "en": {
+          "caption": "Look for the colors left by different tide levels.",
+          "duration": 22,
+          "tone": 435
+        }
+      }
+    },
+    {
+      "id": "chain-rivet",
+      "legId": "anchor",
+      "title": "共享地标 · 铆钉",
+      "center": {
+        "x": 60,
+        "y": 34
+      },
+      "radius": 8,
+      "tracks": {
+        "zh-CN": {
+          "caption": "从锚链侧看，铆钉用来固定索具。",
+          "duration": 23,
+          "tone": 440
+        },
+        "en": {
+          "caption": "From the chain path the rivets once secured the rigging.",
+          "duration": 27,
+          "tone": 505
+        }
+      }
+    },
+    {
+      "id": "reed-rivet",
+      "legId": "reed",
+      "title": "共享地标 · 铆钉",
+      "center": {
+        "x": 60,
+        "y": 34
+      },
+      "radius": 8,
+      "tracks": {
+        "zh-CN": {
+          "caption": "芦苇侧这排铆钉标出了旧堤边界。",
+          "duration": 21,
+          "tone": 520
+        },
+        "en": {
+          "caption": "The same rivets mark the former embankment on this side.",
+          "duration": 25,
+          "tone": 585
+        }
+      }
+    },
+    {
+      "id": "specimen",
+      "legId": "archive-walk",
+      "title": "潮泥样本",
+      "center": {
+        "x": 73,
+        "y": 48
+      },
+      "radius": 6,
+      "tracks": {
+        "zh-CN": {
+          "caption": "请看桌上的三层潮泥样本。",
+          "duration": 16,
+          "tone": 610
+        }
+      }
+    }
+  ]
+}

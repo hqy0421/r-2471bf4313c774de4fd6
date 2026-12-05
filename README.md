@@ -20,6 +20,33 @@ node server.mjs --dist
 - 展开「编排展览脚本」。调整讲解点坐标、范围或稿件并更新预览，也可改一条有向来路的岔口选项后应用到草稿。发布时检查围栏是否覆盖所属路段、岔口是否相连、路段是否可达以及主语言是否完整。导出的 JSON 为已发布的展览包，支持离线迁移到新浏览器。
 - 展开「播放记录」可按活动类型查看或导出当前走览。浏览器存储可用时会保存活动走览。刷新保留位置和已播放记录，媒体以暂停状态恢复，可手动继续。换展览时各展览的走览独立保存。
 
+## 走览记录复核
+
+馆方收到外发或归档的走览记录（`播放记录`导出的 `.walk.json`，schema 1）后，可用「走览记录复核」工具判断其中某场讲解是否真能按**事件发生时**的脚本发生。判定分三档：`可按当时脚本发生`、`与当时脚本不符（真实错误）`、`无法判定`。
+
+- **按发生时版本核对**：每条讲解（cue）自带 `revision`，复核只读取脚本档案中同一场馆、同一修订版本的展览包；现场后来撤线后，不会用当前版本去否定旧记录。档案缺少该版本、或当时脚本中找不到对应讲解点/路段时，该条清楚标为**无法判定**，不推定合规也不定罪。
+- **首个真实错误与可选路**：若某条讲解属于支线（如 `reed` 芦苇支线），而记录在它之前没有对应的 `choice` 路线选择或匹配的 `start` 入口，报告把第一条这种活动作为**首个真实错误**列出：活动序号、讲解、版本、语轨、触发坐标与路线上下文，并按当时脚本给出记录最后所处岔口的全部可选路（标出应选而未选的支线）。
+- **领用不重复计数**：只有 cue 活动构成讲解领用，按 `legId/stopId` 去重（与运行时 `Journal.claims` 同一身份键）；单纯切换语言（`language`）或底图（`map`）以及 `heard` 完成活动都不算第二次领用，重复 cue 也只计一次。
+- **合规变化分开说明**：记录内的 `revision` 切换会分段并比对两版脚本的路段、讲解点围栏/稿件、入口与岔口选项差异，形成「合规变化」章节；它描述脚本基础的演进，与记录里的首个真实错误分别陈述，适合季度批量复核不同时期的走览。
+
+浏览器中在「走览与编排工具」展开「走览记录复核」，可多选导入记录与历史脚本包（默认同时使用当前已加载的脚本和本次走览），结果可导出 JSON 或文本报告。命令行适合季度批量处理：
+
+```sh
+# 复核单份记录（完整历史脚本档案）
+node src/review/cli.mjs --records examples/review/records/record-missing-branch.walk.json \
+  --packs examples/review/scripts --format markdown
+# 只追问某一场讲解
+node src/review/cli.mjs --records <记录.json> --packs <脚本目录> --stop reed-rivet
+# 季度批量：目录递归读取 *.json，输出机器可读报告并写文件
+node src/review/cli.mjs --records examples/review/records --packs examples/review/scripts \
+  --format json --out examples/review/report-batch.json --strict
+# 同一份可疑记录只拿到撤线后的当前脚本时 → 结论为“无法判定”
+node src/review/cli.mjs --records examples/review/records/record-missing-branch.walk.json \
+  --packs examples/review/scripts-latest
+```
+
+`examples/review/` 内有生成好的三套记录与 v1/v2/v3 脚本夹具（含 v3 撤去芦苇支线），可用 `npm run fixtures` 重新生成；夹具预期结论见 `examples/review/README.md`。核心逻辑在 `src/review/audit.mjs`（`reviewRecord` / `reviewBatch` / `renderReviewText`），`src/walk/review.mjs` 提供 walk 域别名，测试见 `test/review.test.mjs`。
+
 基础地理判定按当前定位点与圆形围栏计算。包的 schema 1 使用平面场馆坐标和同场馆内稳定的路段、地标与展项编号。不同底图共享坐标。版本升级保留可解析的路线状态，已记录事件附带发生时的场馆、地图层、版本和语轨。
 
 ## 走览与编排工具
@@ -34,4 +61,4 @@ node server.mjs --dist
 
 ## 公开测试
 
-`npm test` 使用虚拟播放时钟，覆盖反向重叠围栏、定位精度、语言和底图切换、缺轨回退、草稿发布、有向岔口、包校验及浏览器存储数据契约。用上面的试走操作可观察真实界面中的录入、画布、播放、分支和记录。
+`npm test` 使用虚拟播放时钟，覆盖反向重叠围栏、定位精度、语言和底图切换、缺轨回退、草稿发布、有向岔口、包校验及浏览器存储数据契约。`test/review.test.mjs` 另外覆盖走览复核：缺支线选择的首个真实错误与当时可选路、语言/底图切换不计领用、撤线后缺历史脚本时的无法判定、跨版本合规变化、季度批量汇总与 CLI 端到端。用上面的试走操作可观察真实界面中的录入、画布、播放、分支和记录。

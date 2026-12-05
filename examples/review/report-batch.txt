@@ -1,0 +1,15 @@
+════════════════════════════════════
+季度走览记录批量复核报告
+共复核 3 份记录：成功 3 份，解析失败 0 份；合规 2 份，含真实错误 1 份，含无法判定 0 份；累计真实错误讲解 1 条，无法判定讲解 0 条。
+
+批量首个真实错误：[examples/review/records/record-missing-branch.walk.json] 活动 #3「共享地标 · 铆钉」（missing-branch-choice）—— 讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start
+  当时脚本中可进入该支线的岔口菜单：
+    1. 来路「进场栈桥」(arrival · 正向)在「分潮亭」(junction)（记录中最后所处来路）：
+       可选路：「锚链支线」(anchor)、「芦苇支线」(reed) ← 对应支线，记录未选中
+    2. 来路「锚链支线」(anchor · 反向)在「分潮亭」(junction)：
+       可选路：「进场栈桥」(arrival)、「芦苇支线」(reed) ← 对应支线，记录未选中
+
+1. examples/review/records/record-compliant.walk.json（tidal-pier）：可按当时脚本发生；错误 0 / 无法判定 0 / 领用 3
+2. examples/review/records/record-missing-branch.walk.json（tidal-pier）：与当时脚本不符（真实错误）；错误 1 / 无法判定 0 / 领用 1
+    首个真实错误：#3「共享地标 · 铆钉」讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start
+3. examples/review/records/record-revision-change.walk.json（tidal-pier）：可按当时脚本发生；错误 0 / 无法判定 0 / 领用 2

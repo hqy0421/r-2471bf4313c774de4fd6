@@ -9,6 +9,8 @@
   "scripts": {
     "start": "node server.mjs",
     "build": "node build.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "review": "node src/review/cli.mjs",
+    "fixtures": "node scripts/make-review-fixtures.mjs"
   }
 }

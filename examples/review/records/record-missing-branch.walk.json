@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "exhibitId": "tidal-pier",
+  "runId": "fixture-missing-branch",
+  "events": [
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "zh-CN",
+      "legId": "arrival",
+      "direction": 1,
+      "entryId": "front",
+      "kind": "start",
+      "runId": "fixture-missing-branch",
+      "number": 1
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "zh-CN",
+      "legId": "arrival",
+      "direction": 1,
+      "placeId": "junction",
+      "source": "gps",
+      "kind": "branch",
+      "runId": "fixture-missing-branch",
+      "number": 2
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "zh-CN",
+      "legId": "reed",
+      "direction": 1,
+      "stopId": "reed-rivet",
+      "title": "共享地标 · 铆钉",
+      "trackLanguage": "zh-CN",
+      "at": {
+        "x": 60,
+        "y": 34
+      },
+      "kind": "cue",
+      "runId": "fixture-missing-branch",
+      "number": 3
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "visitor",
+      "language": "en",
+      "legId": "arrival",
+      "direction": 1,
+      "kind": "language",
+      "runId": "fixture-missing-branch",
+      "number": 4
+    },
+    {
+      "exhibitId": "tidal-pier",
+      "revision": 1,
+      "layerId": "survey",
+      "language": "en",
+      "legId": "arrival",
+      "direction": 1,
+      "kind": "map",
+      "runId": "fixture-missing-branch",
+      "number": 5
+    }
+  ]
+}

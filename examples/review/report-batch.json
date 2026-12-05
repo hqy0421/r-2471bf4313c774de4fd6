@@ -1,0 +1,1315 @@
+{
+  "schema": "storyroute-review-batch/1",
+  "kind": "batch-review",
+  "summary": {
+    "records": 3,
+    "reviewed": 3,
+    "failed": 0,
+    "compliant": 2,
+    "withViolations": 1,
+    "withUndetermined": 0,
+    "violationCues": 1,
+    "undeterminedCues": 0
+  },
+  "firstError": {
+    "name": "examples/review/records/record-missing-branch.walk.json",
+    "exhibitId": "tidal-pier",
+    "number": 3,
+    "stopId": "reed-rivet",
+    "title": "共享地标 · 铆钉",
+    "code": "missing-branch-choice",
+    "message": "讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start",
+    "availableRoutes": [
+      {
+        "kind": "branch",
+        "key": "arrival:1",
+        "incomingLegId": "arrival",
+        "incomingLegTitle": "进场栈桥",
+        "direction": 1,
+        "junctionId": "junction",
+        "junctionTitle": "分潮亭",
+        "recordedContext": true,
+        "options": [
+          {
+            "legId": "anchor",
+            "title": "锚链支线",
+            "required": false
+          },
+          {
+            "legId": "reed",
+            "title": "芦苇支线",
+            "required": true
+          }
+        ]
+      },
+      {
+        "kind": "branch",
+        "key": "anchor:-1",
+        "incomingLegId": "anchor",
+        "incomingLegTitle": "锚链支线",
+        "direction": -1,
+        "junctionId": "junction",
+        "junctionTitle": "分潮亭",
+        "recordedContext": false,
+        "options": [
+          {
+            "legId": "arrival",
+            "title": "进场栈桥",
+            "required": false
+          },
+          {
+            "legId": "reed",
+            "title": "芦苇支线",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "examples/review/records/record-compliant.walk.json",
+      "ok": true,
+      "exhibitId": "tidal-pier",
+      "verdict": "compliant",
+      "report": {
+        "schema": "storyroute-review/1",
+        "kind": "record-review",
+        "exhibitId": "tidal-pier",
+        "runId": "fixture-compliant",
+        "record": {
+          "eventCount": 12,
+          "firstNumber": 1,
+          "lastNumber": 12
+        },
+        "options": {
+          "stopId": null,
+          "eventNumber": null
+        },
+        "archive": {
+          "revisions": [
+            1,
+            2,
+            3
+          ],
+          "duplicates": []
+        },
+        "summary": {
+          "totalEvents": 12,
+          "cueEvents": 3,
+          "distinctClaims": 3,
+          "duplicateCueEvents": 0,
+          "languageSwitches": 2,
+          "mapSwitches": 1,
+          "heardEvents": 0,
+          "cues": {
+            "total": 3,
+            "compliant": 3,
+            "violation": 0,
+            "undetermined": 0
+          },
+          "verdict": "compliant"
+        },
+        "claims": [
+          {
+            "key": "arrival/waterline",
+            "legId": "arrival",
+            "stopId": "waterline",
+            "title": "水位尺",
+            "eventNumbers": [
+              2
+            ],
+            "count": 1,
+            "firstNumber": 2
+          },
+          {
+            "key": "reed/reed-rivet",
+            "legId": "reed",
+            "stopId": "reed-rivet",
+            "title": "共享地标 · 铆钉",
+            "eventNumbers": [
+              5
+            ],
+            "count": 1,
+            "firstNumber": 5
+          },
+          {
+            "key": "archive-walk/specimen",
+            "legId": "archive-walk",
+            "stopId": "specimen",
+            "title": "潮泥样本",
+            "eventNumbers": [
+              10
+            ],
+            "count": 1,
+            "firstNumber": 10
+          }
+        ],
+        "transitions": [
+          {
+            "number": 1,
+            "kind": "start",
+            "status": "valid",
+            "message": "start #1 入口「潮门 · 正向」符合 v1 脚本"
+          },
+          {
+            "number": 4,
+            "kind": "choice",
+            "status": "valid",
+            "message": "choice #4 符合 v1 岔口配置（锚链支线、芦苇支线）"
+          },
+          {
+            "number": 9,
+            "kind": "choice",
+            "status": "valid",
+            "message": "choice #9 符合 v1 岔口配置（资料室连廊）"
+          }
+        ],
+        "segments": [
+          {
+            "revision": 1,
+            "startNumber": 1,
+            "endNumber": 12,
+            "eventCount": 12,
+            "eventNumbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "cueNumbers": [
+              2,
+              5,
+              10
+            ],
+            "verdicts": {
+              "compliant": 3,
+              "violation": 0,
+              "undetermined": 0
+            }
+          }
+        ],
+        "changes": [],
+        "findings": [
+          {
+            "number": 2,
+            "eventNumber": 2,
+            "kind": "cue",
+            "stopId": "waterline",
+            "title": "水位尺",
+            "event": {
+              "legId": "arrival",
+              "direction": 1,
+              "revision": 1,
+              "language": "zh-CN",
+              "layerId": "visitor",
+              "trackLanguage": "zh-CN",
+              "at": {
+                "x": 28,
+                "y": 32
+              }
+            },
+            "verdict": "compliant",
+            "script": {
+              "status": "ok",
+              "revision": 1,
+              "availableRevisions": [
+                1,
+                2,
+                3
+              ],
+              "packTitle": "潮汐码头"
+            },
+            "stop": {
+              "id": "waterline",
+              "title": "水位尺",
+              "legId": "arrival",
+              "center": {
+                "x": 28,
+                "y": 32
+              },
+              "radius": 5
+            },
+            "checks": {
+              "identity": {
+                "status": "ok",
+                "message": "路线上下文与讲解点所属路段一致（进场栈桥）"
+              },
+              "fence": {
+                "status": "inside",
+                "distance": 0,
+                "radius": 5,
+                "message": "触发坐标 (28, 32) 位于 v1 围栏内（距中心 0 ≤ 半径 5）"
+              },
+              "route": {
+                "status": "entry",
+                "authorizedBy": 1,
+                "message": "由起步活动 #1 的入口路线直接进入"
+              }
+            },
+            "reasons": [],
+            "availableRoutes": [],
+            "entryRoutes": [],
+            "context": null,
+            "requiredRoute": {
+              "legId": "arrival",
+              "title": "进场栈桥"
+            }
+          },
+          {
+            "number": 5,
+            "eventNumber": 5,
+            "kind": "cue",
+            "stopId": "reed-rivet",
+            "title": "共享地标 · 铆钉",
+            "event": {
+              "legId": "reed",
+              "direction": 1,
+              "revision": 1,
+              "language": "zh-CN",
+              "layerId": "visitor",
+              "trackLanguage": "zh-CN",
+              "at": {
+                "x": 60,
+                "y": 34
+              }
+            },
+            "verdict": "compliant",
+            "script": {
+              "status": "ok",
+              "revision": 1,
+              "availableRevisions": [
+                1,
+                2,
+                3
+              ],
+              "packTitle": "潮汐码头"
+            },
+            "stop": {
+              "id": "reed-rivet",
+              "title": "共享地标 · 铆钉",
+              "legId": "reed",
+              "center": {
+                "x": 60,
+                "y": 34
+              },
+              "radius": 8
+            },
+            "checks": {
+              "identity": {
+                "status": "ok",
+                "message": "路线上下文与讲解点所属路段一致（芦苇支线）"
+              },
+              "fence": {
+                "status": "inside",
+                "distance": 0,
+                "radius": 8,
+                "message": "触发坐标 (60, 34) 位于 v1 围栏内（距中心 0 ≤ 半径 8）"
+              },
+              "route": {
+                "status": "chosen",
+                "authorizedBy": 4,
+                "message": "由路线选择活动 #4 选中该支线"
+              }
+            },
+            "reasons": [],
+            "availableRoutes": [
+              {
+                "kind": "branch",
+                "key": "arrival:1",
+                "incomingLegId": "arrival",
+                "incomingLegTitle": "进场栈桥",
+                "direction": 1,
+                "junctionId": "junction",
+                "junctionTitle": "分潮亭",
+                "recordedContext": false,
+                "options": [
+                  {
+                    "legId": "anchor",
+                    "title": "锚链支线",
+                    "required": false
+                  },
+                  {
+                    "legId": "reed",
+                    "title": "芦苇支线",
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "kind": "branch",
+                "key": "anchor:-1",
+                "incomingLegId": "anchor",
+                "incomingLegTitle": "锚链支线",
+                "direction": -1,
+                "junctionId": "junction",
+                "junctionTitle": "分潮亭",
+                "recordedContext": false,
+                "options": [
+                  {
+                    "legId": "arrival",
+                    "title": "进场栈桥",
+                    "required": false
+                  },
+                  {
+                    "legId": "reed",
+                    "title": "芦苇支线",
+                    "required": true
+                  }
+                ]
+              }
+            ],
+            "entryRoutes": [],
+            "context": {
+              "number": 4,
+              "kind": "choice",
+              "legId": "reed",
+              "direction": 1,
+              "placeId": null
+            },
+            "requiredRoute": {
+              "legId": "reed",
+              "title": "芦苇支线"
+            }
+          },
+          {
+            "number": 10,
+            "eventNumber": 10,
+            "kind": "cue",
+            "stopId": "specimen",
+            "title": "潮泥样本",
+            "event": {
+              "legId": "archive-walk",
+              "direction": 1,
+              "revision": 1,
+              "language": "en",
+              "layerId": "survey",
+              "trackLanguage": "zh-CN",
+              "at": {
+                "x": 73,
+                "y": 48
+              }
+            },
+            "verdict": "compliant",
+            "script": {
+              "status": "ok",
+              "revision": 1,
+              "availableRevisions": [
+                1,
+                2,
+                3
+              ],
+              "packTitle": "潮汐码头"
+            },
+            "stop": {
+              "id": "specimen",
+              "title": "潮泥样本",
+              "legId": "archive-walk",
+              "center": {
+                "x": 73,
+                "y": 48
+              },
+              "radius": 6
+            },
+            "checks": {
+              "identity": {
+                "status": "ok",
+                "message": "路线上下文与讲解点所属路段一致（资料室连廊）"
+              },
+              "fence": {
+                "status": "inside",
+                "distance": 0,
+                "radius": 6,
+                "message": "触发坐标 (73, 48) 位于 v1 围栏内（距中心 0 ≤ 半径 6）"
+              },
+              "route": {
+                "status": "chosen",
+                "authorizedBy": 9,
+                "message": "由路线选择活动 #9 选中该支线"
+              }
+            },
+            "reasons": [],
+            "availableRoutes": [
+              {
+                "kind": "branch",
+                "key": "reed:1",
+                "incomingLegId": "reed",
+                "incomingLegTitle": "芦苇支线",
+                "direction": 1,
+                "junctionId": "west",
+                "junctionTitle": "芦苇台",
+                "recordedContext": false,
+                "options": [
+                  {
+                    "legId": "archive-walk",
+                    "title": "资料室连廊",
+                    "required": true
+                  }
+                ]
+              }
+            ],
+            "entryRoutes": [],
+            "context": {
+              "number": 9,
+              "kind": "choice",
+              "legId": "archive-walk",
+              "direction": 1,
+              "placeId": null
+            },
+            "requiredRoute": {
+              "legId": "archive-walk",
+              "title": "资料室连廊"
+            }
+          }
+        ],
+        "firstError": null,
+        "firstMissingBranch": null,
+        "unresolved": [],
+        "target": null
+      }
+    },
+    {
+      "name": "examples/review/records/record-missing-branch.walk.json",
+      "ok": true,
+      "exhibitId": "tidal-pier",
+      "verdict": "violation",
+      "report": {
+        "schema": "storyroute-review/1",
+        "kind": "record-review",
+        "exhibitId": "tidal-pier",
+        "runId": "fixture-missing-branch",
+        "record": {
+          "eventCount": 5,
+          "firstNumber": 1,
+          "lastNumber": 5
+        },
+        "options": {
+          "stopId": null,
+          "eventNumber": null
+        },
+        "archive": {
+          "revisions": [
+            1,
+            2,
+            3
+          ],
+          "duplicates": []
+        },
+        "summary": {
+          "totalEvents": 5,
+          "cueEvents": 1,
+          "distinctClaims": 1,
+          "duplicateCueEvents": 0,
+          "languageSwitches": 1,
+          "mapSwitches": 1,
+          "heardEvents": 0,
+          "cues": {
+            "total": 1,
+            "compliant": 0,
+            "violation": 1,
+            "undetermined": 0
+          },
+          "verdict": "violation"
+        },
+        "claims": [
+          {
+            "key": "reed/reed-rivet",
+            "legId": "reed",
+            "stopId": "reed-rivet",
+            "title": "共享地标 · 铆钉",
+            "eventNumbers": [
+              3
+            ],
+            "count": 1,
+            "firstNumber": 3
+          }
+        ],
+        "transitions": [
+          {
+            "number": 1,
+            "kind": "start",
+            "status": "valid",
+            "message": "start #1 入口「潮门 · 正向」符合 v1 脚本"
+          }
+        ],
+        "segments": [
+          {
+            "revision": 1,
+            "startNumber": 1,
+            "endNumber": 5,
+            "eventCount": 5,
+            "eventNumbers": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "cueNumbers": [
+              3
+            ],
+            "verdicts": {
+              "compliant": 0,
+              "violation": 1,
+              "undetermined": 0
+            }
+          }
+        ],
+        "changes": [],
+        "findings": [
+          {
+            "number": 3,
+            "eventNumber": 3,
+            "kind": "cue",
+            "stopId": "reed-rivet",
+            "title": "共享地标 · 铆钉",
+            "event": {
+              "legId": "reed",
+              "direction": 1,
+              "revision": 1,
+              "language": "zh-CN",
+              "layerId": "visitor",
+              "trackLanguage": "zh-CN",
+              "at": {
+                "x": 60,
+                "y": 34
+              }
+            },
+            "verdict": "violation",
+            "script": {
+              "status": "ok",
+              "revision": 1,
+              "availableRevisions": [
+                1,
+                2,
+                3
+              ],
+              "packTitle": "潮汐码头"
+            },
+            "stop": {
+              "id": "reed-rivet",
+              "title": "共享地标 · 铆钉",
+              "legId": "reed",
+              "center": {
+                "x": 60,
+                "y": 34
+              },
+              "radius": 8
+            },
+            "checks": {
+              "identity": {
+                "status": "ok",
+                "message": "路线上下文与讲解点所属路段一致（芦苇支线）"
+              },
+              "fence": {
+                "status": "inside",
+                "distance": 0,
+                "radius": 8,
+                "message": "触发坐标 (60, 34) 位于 v1 围栏内（距中心 0 ≤ 半径 8）"
+              },
+              "route": {
+                "status": "missing",
+                "authorizedBy": null,
+                "message": "讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start"
+              }
+            },
+            "reasons": [
+              {
+                "code": "missing-branch-choice",
+                "severity": "error",
+                "message": "讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start"
+              }
+            ],
+            "availableRoutes": [
+              {
+                "kind": "branch",
+                "key": "arrival:1",
+                "incomingLegId": "arrival",
+                "incomingLegTitle": "进场栈桥",
+                "direction": 1,
+                "junctionId": "junction",
+                "junctionTitle": "分潮亭",
+                "recordedContext": true,
+                "options": [
+                  {
+                    "legId": "anchor",
+                    "title": "锚链支线",
+                    "required": false
+                  },
+                  {
+                    "legId": "reed",
+                    "title": "芦苇支线",
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "kind": "branch",
+                "key": "anchor:-1",
+                "incomingLegId": "anchor",
+                "incomingLegTitle": "锚链支线",
+                "direction": -1,
+                "junctionId": "junction",
+                "junctionTitle": "分潮亭",
+                "recordedContext": false,
+                "options": [
+                  {
+                    "legId": "arrival",
+                    "title": "进场栈桥",
+                    "required": false
+                  },
+                  {
+                    "legId": "reed",
+                    "title": "芦苇支线",
+                    "required": true
+                  }
+                ]
+              }
+            ],
+            "entryRoutes": [],
+            "context": {
+              "number": 2,
+              "kind": "branch",
+              "legId": "arrival",
+              "direction": 1,
+              "placeId": "junction"
+            },
+            "requiredRoute": {
+              "legId": "reed",
+              "title": "芦苇支线"
+            }
+          }
+        ],
+        "firstError": {
+          "number": 3,
+          "eventNumber": 3,
+          "kind": "cue",
+          "stopId": "reed-rivet",
+          "title": "共享地标 · 铆钉",
+          "event": {
+            "legId": "reed",
+            "direction": 1,
+            "revision": 1,
+            "language": "zh-CN",
+            "layerId": "visitor",
+            "trackLanguage": "zh-CN",
+            "at": {
+              "x": 60,
+              "y": 34
+            }
+          },
+          "verdict": "violation",
+          "script": {
+            "status": "ok",
+            "revision": 1,
+            "availableRevisions": [
+              1,
+              2,
+              3
+            ],
+            "packTitle": "潮汐码头"
+          },
+          "stop": {
+            "id": "reed-rivet",
+            "title": "共享地标 · 铆钉",
+            "legId": "reed",
+            "center": {
+              "x": 60,
+              "y": 34
+            },
+            "radius": 8
+          },
+          "checks": {
+            "identity": {
+              "status": "ok",
+              "message": "路线上下文与讲解点所属路段一致（芦苇支线）"
+            },
+            "fence": {
+              "status": "inside",
+              "distance": 0,
+              "radius": 8,
+              "message": "触发坐标 (60, 34) 位于 v1 围栏内（距中心 0 ≤ 半径 8）"
+            },
+            "route": {
+              "status": "missing",
+              "authorizedBy": null,
+              "message": "讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start"
+            }
+          },
+          "reasons": [
+            {
+              "code": "missing-branch-choice",
+              "severity": "error",
+              "message": "讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start"
+            }
+          ],
+          "availableRoutes": [
+            {
+              "kind": "branch",
+              "key": "arrival:1",
+              "incomingLegId": "arrival",
+              "incomingLegTitle": "进场栈桥",
+              "direction": 1,
+              "junctionId": "junction",
+              "junctionTitle": "分潮亭",
+              "recordedContext": true,
+              "options": [
+                {
+                  "legId": "anchor",
+                  "title": "锚链支线",
+                  "required": false
+                },
+                {
+                  "legId": "reed",
+                  "title": "芦苇支线",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "kind": "branch",
+              "key": "anchor:-1",
+              "incomingLegId": "anchor",
+              "incomingLegTitle": "锚链支线",
+              "direction": -1,
+              "junctionId": "junction",
+              "junctionTitle": "分潮亭",
+              "recordedContext": false,
+              "options": [
+                {
+                  "legId": "arrival",
+                  "title": "进场栈桥",
+                  "required": false
+                },
+                {
+                  "legId": "reed",
+                  "title": "芦苇支线",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "entryRoutes": [],
+          "context": {
+            "number": 2,
+            "kind": "branch",
+            "legId": "arrival",
+            "direction": 1,
+            "placeId": "junction"
+          },
+          "requiredRoute": {
+            "legId": "reed",
+            "title": "芦苇支线"
+          }
+        },
+        "firstMissingBranch": {
+          "number": 3,
+          "eventNumber": 3,
+          "kind": "cue",
+          "stopId": "reed-rivet",
+          "title": "共享地标 · 铆钉",
+          "event": {
+            "legId": "reed",
+            "direction": 1,
+            "revision": 1,
+            "language": "zh-CN",
+            "layerId": "visitor",
+            "trackLanguage": "zh-CN",
+            "at": {
+              "x": 60,
+              "y": 34
+            }
+          },
+          "verdict": "violation",
+          "script": {
+            "status": "ok",
+            "revision": 1,
+            "availableRevisions": [
+              1,
+              2,
+              3
+            ],
+            "packTitle": "潮汐码头"
+          },
+          "stop": {
+            "id": "reed-rivet",
+            "title": "共享地标 · 铆钉",
+            "legId": "reed",
+            "center": {
+              "x": 60,
+              "y": 34
+            },
+            "radius": 8
+          },
+          "checks": {
+            "identity": {
+              "status": "ok",
+              "message": "路线上下文与讲解点所属路段一致（芦苇支线）"
+            },
+            "fence": {
+              "status": "inside",
+              "distance": 0,
+              "radius": 8,
+              "message": "触发坐标 (60, 34) 位于 v1 围栏内（距中心 0 ≤ 半径 8）"
+            },
+            "route": {
+              "status": "missing",
+              "authorizedBy": null,
+              "message": "讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start"
+            }
+          },
+          "reasons": [
+            {
+              "code": "missing-branch-choice",
+              "severity": "error",
+              "message": "讲解点属于支线「芦苇支线」(reed)，但在此活动之前的记录中没有选中该支线的 choice，也没有匹配的入口 start"
+            }
+          ],
+          "availableRoutes": [
+            {
+              "kind": "branch",
+              "key": "arrival:1",
+              "incomingLegId": "arrival",
+              "incomingLegTitle": "进场栈桥",
+              "direction": 1,
+              "junctionId": "junction",
+              "junctionTitle": "分潮亭",
+              "recordedContext": true,
+              "options": [
+                {
+                  "legId": "anchor",
+                  "title": "锚链支线",
+                  "required": false
+                },
+                {
+                  "legId": "reed",
+                  "title": "芦苇支线",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "kind": "branch",
+              "key": "anchor:-1",
+              "incomingLegId": "anchor",
+              "incomingLegTitle": "锚链支线",
+              "direction": -1,
+              "junctionId": "junction",
+              "junctionTitle": "分潮亭",
+              "recordedContext": false,
+              "options": [
+                {
+                  "legId": "arrival",
+                  "title": "进场栈桥",
+                  "required": false
+                },
+                {
+                  "legId": "reed",
+                  "title": "芦苇支线",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "entryRoutes": [],
+          "context": {
+            "number": 2,
+            "kind": "branch",
+            "legId": "arrival",
+            "direction": 1,
+            "placeId": "junction"
+          },
+          "requiredRoute": {
+            "legId": "reed",
+            "title": "芦苇支线"
+          }
+        },
+        "unresolved": [],
+        "target": null
+      }
+    },
+    {
+      "name": "examples/review/records/record-revision-change.walk.json",
+      "ok": true,
+      "exhibitId": "tidal-pier",
+      "verdict": "compliant",
+      "report": {
+        "schema": "storyroute-review/1",
+        "kind": "record-review",
+        "exhibitId": "tidal-pier",
+        "runId": "fixture-revision-change",
+        "record": {
+          "eventCount": 7,
+          "firstNumber": 1,
+          "lastNumber": 7
+        },
+        "options": {
+          "stopId": null,
+          "eventNumber": null
+        },
+        "archive": {
+          "revisions": [
+            1,
+            2,
+            3
+          ],
+          "duplicates": []
+        },
+        "summary": {
+          "totalEvents": 7,
+          "cueEvents": 2,
+          "distinctClaims": 2,
+          "duplicateCueEvents": 0,
+          "languageSwitches": 0,
+          "mapSwitches": 0,
+          "heardEvents": 0,
+          "cues": {
+            "total": 2,
+            "compliant": 2,
+            "violation": 0,
+            "undetermined": 0
+          },
+          "verdict": "compliant"
+        },
+        "claims": [
+          {
+            "key": "arrival/waterline",
+            "legId": "arrival",
+            "stopId": "waterline",
+            "title": "水位尺",
+            "eventNumbers": [
+              2
+            ],
+            "count": 1,
+            "firstNumber": 2
+          },
+          {
+            "key": "anchor/chain-rivet",
+            "legId": "anchor",
+            "stopId": "chain-rivet",
+            "title": "共享地标 · 铆钉",
+            "eventNumbers": [
+              6
+            ],
+            "count": 1,
+            "firstNumber": 6
+          }
+        ],
+        "transitions": [
+          {
+            "number": 1,
+            "kind": "start",
+            "status": "valid",
+            "message": "start #1 入口「潮门 · 正向」符合 v1 脚本"
+          },
+          {
+            "number": 5,
+            "kind": "choice",
+            "status": "valid",
+            "message": "choice #5 符合 v2 岔口配置（锚链支线、芦苇支线）"
+          }
+        ],
+        "segments": [
+          {
+            "revision": 1,
+            "startNumber": 1,
+            "endNumber": 2,
+            "eventCount": 2,
+            "eventNumbers": [
+              1,
+              2
+            ],
+            "cueNumbers": [
+              2
+            ],
+            "verdicts": {
+              "compliant": 1,
+              "violation": 0,
+              "undetermined": 0
+            }
+          },
+          {
+            "revision": 2,
+            "startNumber": 3,
+            "endNumber": 7,
+            "eventCount": 5,
+            "eventNumbers": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "cueNumbers": [
+              6
+            ],
+            "verdicts": {
+              "compliant": 1,
+              "violation": 0,
+              "undetermined": 0
+            }
+          }
+        ],
+        "changes": [
+          {
+            "sequence": 1,
+            "atEventNumber": 3,
+            "eventKind": "revision",
+            "fromRevision": 1,
+            "toRevision": 2,
+            "explicitPreviousRevision": 1,
+            "determinable": true,
+            "lines": [
+              "讲解点「水位尺」围栏调整：中心 (28, 32)、半径 5 → 中心 (30, 32)、半径 5"
+            ],
+            "diff": {
+              "fromRevision": 1,
+              "toRevision": 2,
+              "legs": {
+                "added": [],
+                "removed": []
+              },
+              "entries": {
+                "added": [],
+                "removed": []
+              },
+              "stops": {
+                "added": [],
+                "removed": [],
+                "changed": [
+                  {
+                    "id": "waterline",
+                    "title": "水位尺",
+                    "before": {
+                      "legId": "arrival",
+                      "title": "水位尺",
+                      "center": {
+                        "x": 28,
+                        "y": 32
+                      },
+                      "radius": 5,
+                      "tracks": {
+                        "zh-CN": {
+                          "caption": "靠近水位尺，观察不同潮位留下的颜色。",
+                          "duration": 18,
+                          "tone": 370
+                        },
+                        "en": {
+                          "caption": "Look for the colors left by different tide levels.",
+                          "duration": 22,
+                          "tone": 435
+                        }
+                      }
+                    },
+                    "after": {
+                      "legId": "arrival",
+                      "title": "水位尺",
+                      "center": {
+                        "x": 30,
+                        "y": 32
+                      },
+                      "radius": 5,
+                      "tracks": {
+                        "zh-CN": {
+                          "caption": "靠近水位尺，观察不同潮位留下的颜色（修订稿）。",
+                          "duration": 18,
+                          "tone": 370
+                        },
+                        "en": {
+                          "caption": "Look for the colors left by different tide levels.",
+                          "duration": 22,
+                          "tone": 435
+                        }
+                      }
+                    },
+                    "geometryChanged": true,
+                    "ownershipChanged": false,
+                    "tracksChanged": true
+                  }
+                ]
+              },
+              "branches": [],
+              "languages": {
+                "added": [],
+                "removed": []
+              }
+            }
+          }
+        ],
+        "findings": [
+          {
+            "number": 2,
+            "eventNumber": 2,
+            "kind": "cue",
+            "stopId": "waterline",
+            "title": "水位尺",
+            "event": {
+              "legId": "arrival",
+              "direction": 1,
+              "revision": 1,
+              "language": "zh-CN",
+              "layerId": "visitor",
+              "trackLanguage": "zh-CN",
+              "at": {
+                "x": 28,
+                "y": 32
+              }
+            },
+            "verdict": "compliant",
+            "script": {
+              "status": "ok",
+              "revision": 1,
+              "availableRevisions": [
+                1,
+                2,
+                3
+              ],
+              "packTitle": "潮汐码头"
+            },
+            "stop": {
+              "id": "waterline",
+              "title": "水位尺",
+              "legId": "arrival",
+              "center": {
+                "x": 28,
+                "y": 32
+              },
+              "radius": 5
+            },
+            "checks": {
+              "identity": {
+                "status": "ok",
+                "message": "路线上下文与讲解点所属路段一致（进场栈桥）"
+              },
+              "fence": {
+                "status": "inside",
+                "distance": 0,
+                "radius": 5,
+                "message": "触发坐标 (28, 32) 位于 v1 围栏内（距中心 0 ≤ 半径 5）"
+              },
+              "route": {
+                "status": "entry",
+                "authorizedBy": 1,
+                "message": "由起步活动 #1 的入口路线直接进入"
+              }
+            },
+            "reasons": [],
+            "availableRoutes": [],
+            "entryRoutes": [],
+            "context": null,
+            "requiredRoute": {
+              "legId": "arrival",
+              "title": "进场栈桥"
+            }
+          },
+          {
+            "number": 6,
+            "eventNumber": 6,
+            "kind": "cue",
+            "stopId": "chain-rivet",
+            "title": "共享地标 · 铆钉",
+            "event": {
+              "legId": "anchor",
+              "direction": 1,
+              "revision": 2,
+              "language": "zh-CN",
+              "layerId": "visitor",
+              "trackLanguage": "zh-CN",
+              "at": {
+                "x": 60,
+                "y": 34
+              }
+            },
+            "verdict": "compliant",
+            "script": {
+              "status": "ok",
+              "revision": 2,
+              "availableRevisions": [
+                1,
+                2,
+                3
+              ],
+              "packTitle": "潮汐码头"
+            },
+            "stop": {
+              "id": "chain-rivet",
+              "title": "共享地标 · 铆钉",
+              "legId": "anchor",
+              "center": {
+                "x": 60,
+                "y": 34
+              },
+              "radius": 8
+            },
+            "checks": {
+              "identity": {
+                "status": "ok",
+                "message": "路线上下文与讲解点所属路段一致（锚链支线）"
+              },
+              "fence": {
+                "status": "inside",
+                "distance": 0,
+                "radius": 8,
+                "message": "触发坐标 (60, 34) 位于 v2 围栏内（距中心 0 ≤ 半径 8）"
+              },
+              "route": {
+                "status": "chosen",
+                "authorizedBy": 5,
+                "message": "由路线选择活动 #5 选中该支线"
+              }
+            },
+            "reasons": [],
+            "availableRoutes": [
+              {
+                "kind": "branch",
+                "key": "arrival:1",
+                "incomingLegId": "arrival",
+                "incomingLegTitle": "进场栈桥",
+                "direction": 1,
+                "junctionId": "junction",
+                "junctionTitle": "分潮亭",
+                "recordedContext": false,
+                "options": [
+                  {
+                    "legId": "anchor",
+                    "title": "锚链支线",
+                    "required": true
+                  },
+                  {
+                    "legId": "reed",
+                    "title": "芦苇支线",
+                    "required": false
+                  }
+                ]
+              }
+            ],
+            "entryRoutes": [],
+            "context": {
+              "number": 5,
+              "kind": "choice",
+              "legId": "anchor",
+              "direction": 1,
+              "placeId": null
+            },
+            "requiredRoute": {
+              "legId": "anchor",
+              "title": "锚链支线"
+            }
+          }
+        ],
+        "firstError": null,
+        "firstMissingBranch": null,
+        "unresolved": [],
+        "target": null
+      }
+    }
+  ]
+}
